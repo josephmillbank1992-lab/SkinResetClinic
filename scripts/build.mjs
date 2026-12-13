@@ -114,10 +114,12 @@ const pages = {
   },
 };
 
+const origin = "https://www.theskinresetclinic.co.uk";
 const schema = {
   "@context": "https://schema.org",
   "@type": "BeautySalon",
   name: clinic.name,
+  url: origin,
   description: pages["/"].description,
   telephone: "+447814079580",
   areaServed: { "@type": "Place", name: "Cheadle Hulme" },
@@ -135,11 +137,23 @@ const schema = {
   },
 };
 for (const [path, page] of Object.entries(pages)) {
-  const html = `<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${escape(page.title)}</title><meta name="description" content="${escape(page.description)}"><meta name="theme-color" content="#faf6f0"><meta property="og:type" content="website"><meta property="og:locale" content="en_GB"><meta property="og:title" content="${escape(page.title)}"><meta property="og:description" content="${escape(page.description)}"><meta property="og:image" content="/assets/clinic-room.webp"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/assets/brand-symbol.webp"><link rel="preload" href="/assets/cormorant-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/styles.css"><script src="/site.js" defer></script><script type="application/ld+json">${JSON.stringify(schema).replace(/</g, "\\u003c")}</script></head><body><a class="skip-link" href="#main">Skip to content</a>${header(path)}<main id="main">${page.body}</main>${footer()}${websiteAnalytics}</body></html>`;
+  const canonical = path === "/404/"
+    ? '<meta name="robots" content="noindex">'
+    : `<link rel="canonical" href="${origin}${path}"><meta property="og:url" content="${origin}${path}">`;
+  const html = `<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${escape(page.title)}</title><meta name="description" content="${escape(page.description)}">${canonical}<meta name="theme-color" content="#faf6f0"><meta property="og:type" content="website"><meta property="og:locale" content="en_GB"><meta property="og:title" content="${escape(page.title)}"><meta property="og:description" content="${escape(page.description)}"><meta property="og:image" content="${origin}/assets/clinic-room.webp"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/assets/brand-symbol.webp"><link rel="preload" href="/assets/cormorant-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/styles.css"><script src="/site.js" defer></script><script type="application/ld+json">${JSON.stringify(schema).replace(/</g, "\\u003c")}</script></head><body><a class="skip-link" href="#main">Skip to content</a>${header(path)}<main id="main">${page.body}</main>${footer()}${websiteAnalytics}</body></html>`;
   const target = path === "/" ? out : new URL(path.slice(1), out);
   await mkdir(target, { recursive: true });
   await writeFile(new URL("index.html", target), html);
   if (path === "/404/") await writeFile(new URL("404.html", out), html);
 }
-await writeFile(new URL("robots.txt", out), "User-agent: *\nAllow: /\n");
+const locations = Object.keys(pages)
+  .filter((path) => path !== "/404/")
+  .map((path) => `  <url><loc>${origin}${path}</loc></url>`)
+  .join("\n");
+await writeFile(new URL("sitemap.xml", out),
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${locations}\n</urlset>\n`,
+);
+await writeFile(new URL("robots.txt", out),
+  `User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`,
+);
 console.log(`Built ${Object.keys(pages).length} pages into dist/`);
