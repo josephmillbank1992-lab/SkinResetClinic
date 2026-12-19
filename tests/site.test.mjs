@@ -55,11 +55,12 @@ test("private address is absent from all generated pages and metadata", () => {
 test("treatment prices, durations and booking terms match the supplied brief", () => {
   const treatments = pages.find((p) => p.route === "/treatments/").html;
   for (const item of [
-    "60 minutes · £75",
-    "75 minutes · £90",
+    "60 minutes · £70",
+    "80 minutes · £90",
     "50 minutes · £45",
-    "Oxygen Rx",
-    "Firming Peptide Mask",
+    "The Enhanced Reset Facial",
+    "How often should I have a facial?",
+    "LED light therapy is subject to suitability following consultation.",
     "Dermalux Flex MD",
   ])
     assert.ok(treatments.includes(item), item);
@@ -79,5 +80,14 @@ test("WhatsApp links use Amy’s number and include an enquiry", () => {
       assert.equal(parsed.pathname, "/447814079580");
       assert.match(parsed.searchParams.get("text"), /^Hi Amy,/);
     }
+  }
+});
+
+test("seasonal section retained but expired promotions removed, and contact copy uses live availability", () => {
+  const home = pages.find(p => p.route === "/").html;
+  assert.ok(home.includes('id="seasonal-offers"'));
+  assert.doesNotMatch(home, /Festive Skin Reset|Black Friday/);
+  for (const {html} of pages) {
+    assert.doesNotMatch(html, /The Advanced Reset Facial|9\.30am, 11\.00am|£75/);
   }
 });

@@ -14,35 +14,37 @@ export const treatments = [
     id: "reset-facial",
     name: "The Reset Facial",
     duration: 60,
-    price: 75,
+    price: 70,
     image: "reset-massage.webp",
     secondImage: "reset-facial-massage.webp",
     secondAlt: "Amy providing a relaxing facial massage at The Skin Reset Clinic",
     alt: "Amy massaging a client’s face during The Reset Facial",
     summary:
-      "A personalised facial combining targeted skincare and relaxing facial massage to support healthier, more radiant skin.",
+      "A bespoke, results-led facial combining professional Circadia skincare with restorative face, neck, décolleté and scalp massage to support healthier, more radiant skin.",
     introduction:
-      "A personalised facial combining professional skincare with relaxation.",
+      "A beautifully balanced facial combining results-led skincare with deep relaxation.",
     paragraphs: [
-      "Depending on your skin’s needs, your facial may include a double cleanse, enzyme exfoliation with steam, warm towels, a relaxing face, neck and décolleté massage, a tailored treatment mask and finishing serums, moisturiser and SPF.",
+      "Using professional Circadia skincare, each treatment is thoughtfully tailored to your skin on the day, addressing individual skin concerns and supporting long-term skin health.",
+      "A double cleanse and targeted enzyme exfoliation help reveal smoother, brighter skin, complemented by gentle steam where appropriate and comforting warm towels. Restorative face, neck and décolleté massage follows, easing tension and calming the mind.",
+      "A personalised treatment mask, soothing scalp massage and carefully selected finishing products complete the experience, helping to improve skin texture, restore hydration and enhance your skin’s natural radiance.",
+      "Unhurried time for you and your skin.",
     ],
   },
   {
     id: "advanced-reset",
-    name: "The Advanced Reset Facial",
-    duration: 75,
+    name: "The Enhanced Reset Facial",
+    duration: 80,
     price: 90,
     image: "advanced-mask.webp",
-    alt: "Amy applying a treatment mask during The Advanced Reset Facial",
+    alt: "Amy applying a treatment mask during The Enhanced Reset Facial",
     summary:
-      "An extended, personalised facial incorporating advanced Circadia treatments, such as Oxygen Rx or the Firming Peptide Mask, selected according to your skin’s needs.",
+      "All the benefits of The Reset Facial, enhanced with professional Dermalux LED light therapy to target specific skin concerns, support skin health and promote natural rejuvenation.",
     introduction:
-      "An extended, personalised facial incorporating advanced Circadia treatment options.",
+      "An enhanced facial bringing together targeted skincare, restorative massage and professional Dermalux LED light therapy.",
     paragraphs: [
-      "Your treatment may follow a similar format to The Reset Facial, with products and techniques chosen around your individual skin concerns and goals.",
-      "Oxygen Rx is designed to support skin clarity and leave the complexion looking brighter and refreshed.",
-      "The Firming Peptide Mask is designed to support microcirculation and leave the skin looking firmer, smoother and more revitalised.",
-      "The most appropriate treatment will be selected according to your skin’s needs.",
+      "Enjoy all the benefits of The Reset Facial, with the addition of 20 minutes of LED light therapy to target specific skin concerns, support skin health and promote natural rejuvenation.",
+      "Thoughtfully tailored to your skin, this extended treatment offers the perfect balance of results-led skincare and deep relaxation, leaving your skin looking refreshed and radiant and you feeling restored.",
+      "LED light therapy is subject to suitability following consultation.",
     ],
   },
   {
@@ -55,10 +57,12 @@ export const treatments = [
     summary:
       "A gentle, non-invasive light therapy treatment using the Dermalux Flex MD to target a range of skin concerns, support skin health and encourage natural skin rejuvenation.",
     introduction:
-      "A standalone, non-invasive treatment using Dermalux Flex MD LED light therapy.",
+      "A gentle, non-invasive treatment using professional Dermalux Flex MD LED light therapy.",
     paragraphs: [
-      "Different wavelengths of light are used to support skin health and address concerns such as blemishes, redness and visible signs of ageing.",
-      "Your appointment includes a consultation, skin cleanse, personalised LED session and finishing skincare.",
+      "Different wavelengths of light are selected according to your individual skin concerns, helping to support skin health, address blemishes and redness, and promote natural skin rejuvenation.",
+      "Your appointment includes a consultation, skin cleanse, personalised LED light therapy session and carefully selected finishing skincare.",
+      "LED light therapy can be enjoyed as a standalone treatment or as part of an ongoing skincare routine. For longer-term results, a series of treatments may be recommended.",
+      "LED light therapy is subject to suitability following consultation.",
     ],
   },
 ];
